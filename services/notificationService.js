@@ -83,30 +83,3 @@ export const sendStockAlertEmail = async (
     html
   );
 };
-
-/**
- * Envía un correo de prueba para verificar la configuración.
- */
-export const sendTestEmail = async () => {
-  const html = `
-        <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
-            <h2 style="color: #4CAF50;">✅ ¡Configuración de Correo Exitosa!</h2>
-            <p>Este es un correo de prueba enviado desde tu aplicación Pastillero usando Nodemailer.</p>
-            <p>Se envió a los destinatarios: <strong>${RECIPIENT_LIST.join(
-              ", "
-            )}</strong></p>
-            <p>Si recibiste esto, el servicio SMTP está configurado correctamente.</p>
-        </div>
-    `;
-
-  // El correo de prueba se enviará a todos los destinatarios configurados.
-  const recipients = RECIPIENT_LIST.join(", ");
-
-  if (recipients) {
-    await sendEmail(recipients, "Prueba de Configuración Nodemailer", html);
-  } else {
-    console.error(
-      "No se puede enviar correo de prueba: EMAIL_USER no está definido en .env"
-    );
-  }
-};
