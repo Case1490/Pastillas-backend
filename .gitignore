@@ -1,0 +1,10 @@
+# Ignorar node_modules en todo el proyecto
+node_modules/
+
+# Archivos temporales
+*.log
+.env
+
+# Archivos de build o dist
+dist/
+build/
